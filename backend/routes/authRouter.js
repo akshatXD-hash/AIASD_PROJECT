@@ -1,0 +1,12 @@
+import { Router } from "express";
+import { authMiddleware } from "../middlewares/authMiddleware.js";
+export const authRouter = Router();
+import { signUp } from "../controllers/signup.controller.js";
+import { signIn } from "../controllers/signin.controller.js";
+import { logOut } from "../controllers/logout.controller.js";
+import { rateLimit } from "express-rate-limit";
+const limit = rateLimit({ windowMs: 900000, limit: 35 });
+authRouter.post("/signup",limit,signUp);
+authRouter.post("/signin",limit,signIn("student"));
+authRouter.post("/admin/signin",limit,signIn("admin"));
+authRouter.post("/logout",authMiddleware,logOut);

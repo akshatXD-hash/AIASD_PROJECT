@@ -1,0 +1,12 @@
+import { Router } from "express";
+import { authMiddleware } from "../middlewares/authMiddleware.js";
+import { requireRole } from "../middlewares/roleMiddleware.js";
+import * as controller from "../controllers/merchant.controller.js";
+export const merchantRouter = Router();
+merchantRouter.use(authMiddleware);
+merchantRouter.get("/active",controller.active);
+merchantRouter.use(requireRole("admin"));
+merchantRouter.get("/getmerchants",controller.list);
+merchantRouter.post("/addmerchant",controller.create);
+merchantRouter.get("/:merchantId",controller.detail);
+merchantRouter.patch("/:merchantId",controller.change);

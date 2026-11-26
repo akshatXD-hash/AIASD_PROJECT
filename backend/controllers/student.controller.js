@@ -1,1 +1,1 @@
-export const getProfile = (req,res) => res.json({ student: req.user });
+export const getProfile = (req, res) => res.json({ student: req.user });

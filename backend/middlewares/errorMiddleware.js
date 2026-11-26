@@ -8,7 +8,12 @@ export function parse(schema, value) {
 }
 export function errorMiddleware(error, req, res, next) {
   if (res.headersSent) return next(error);
-  if (error.code === 11000) return res.status(409).json({ message: "Identifier already exists." });
+  if (error.code === 11000)
+    return res.status(409).json({ message: "Identifier already exists." });
   const status = error.status || 500;
-  res.status(status).json({ message: status >= 500 ? "Internal server error." : error.message });
+  res
+    .status(status)
+    .json({
+      message: status >= 500 ? "Internal server error." : error.message,
+    });
 }

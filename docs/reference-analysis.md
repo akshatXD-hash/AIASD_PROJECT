@@ -6,4 +6,4 @@ The frontend groups pages, components, context and services under frontend/src. 
 
 EduVault will preserve these interfaces while adding repository and service layers for payment processing. Its startup must await database connectivity, and invalid cookies must produce a 401 response.
 
-The supplied implementation brief was available. The original Architecture Design, IR, TDR, ER diagram and Requirements Specification were absent from the project checkout. Exact test and requirement number mappings await those sources.
+The Architecture Design, both Inspection Record copies, Test Design Record and original seven-entity ER diagram were subsequently located. See docs/inspection-map.md and docs/implementation-decisions.md for reconciliation. The standalone Requirements Specification remains unavailable.

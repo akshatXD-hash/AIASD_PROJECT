@@ -43,6 +43,12 @@ The pure processPayment function evaluates R1–R8 against supplied records. The
 
 A successful payment above ₹10,000 generates a high-value alert. Three earlier successful payments from the same student within the preceding five minutes generate a rapid-payment alert. Both indicators may apply. Review records the authenticated admin, outcome and timestamp. Review outcomes do not reverse wallet debits. Thresholds, successful-payment-only screening, amount limits and simulated funding are working implementation decisions pending formal confirmation.
 
+## Wallet and review workflow
+
+Use Node 22 or newer. In Profile, enter the account password and set a six-digit payment PIN before submitting a simulated payment. Existing users follow the same steps. Sign in as an administrator and open Merchants to display the QR for an active merchant. Students can upload a photo of that code on the payment page or select a merchant manually. Confirm the merchant, amount and registered device, then enter the PIN. PDF receipts for successful payments are available from history.
+
+The overview shows 7, 30 or 90 days of successful spending in India time. The administrator view switches between payment volume and alert counts. Each indicator counts as one alert. Live notifications use a server-sent event stream for the current signed-in session on a single API instance. The notification list resets on reload. Transaction history and the review queue provide persistent records.
+
 ## Inspection and manual verification
 
 1. Review the [rule and TDR line mapping](docs/inspection-map.md), compare it with the actual source, and finalize the student inspection record with the instructor.

@@ -291,3 +291,30 @@ strong {
   border-radius: 7px 7px 0 0;
   transition: height 0.35s;
 }
+.bars span {
+  position: absolute;
+  top: 105%;
+  font-size: 11px;
+}
+.bars em {
+  display: none;
+  position: absolute;
+  bottom: 50%;
+  background: #13283c;
+  color: white;
+  padding: 6px;
+  border-radius: 6px;
+  white-space: nowrap;
+  z-index: 2;
+  font-size: 12px;
+}
+.bars div:hover em,
+.bars div:focus em {
+  display: block;
+}
+progress {
+  width: 100%;
+  height: 9px;
+  accent-color: #13af8f;
+  margin-bottom: 12px;
+}

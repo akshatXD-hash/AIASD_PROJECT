@@ -3,4 +3,8 @@ import { authMiddleware } from "../middlewares/authMiddleware.js";
 import * as controller from "../controllers/user.controller.js";
 export const userRouter = Router();
 userRouter.use(authMiddleware);
+import { analytics } from "../repositories/analytics.js";
+import { subscribe } from "../services/notifications.js";
+userRouter.get("/analytics", analytics);
+userRouter.get("/notifications", subscribe);
 userRouter.get("/getuser", controller.getUser);

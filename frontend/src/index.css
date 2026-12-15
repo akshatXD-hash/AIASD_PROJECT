@@ -509,3 +509,59 @@ footer {
     display: none;
   }
 }
+@media (max-width: 940px) {
+  .shell {
+    display: block;
+  }
+  aside {
+    padding: 18px;
+  }
+  nav {
+    display: flex;
+    overflow: auto;
+    margin-top: 12px;
+  }
+  nav a {
+    white-space: nowrap;
+    padding: 10px;
+  }
+  .charts,
+  .hero {
+    grid-template-columns: 1fr;
+  }
+  .hero {
+    gap: 30px;
+  }
+  .stage {
+    min-height: 300px;
+  }
+  .plastic {
+    max-width: 360px;
+  }
+  main {
+    padding: 24px 4%;
+  }
+  header {
+    gap: 6px;
+  }
+  .metrics article {
+    margin: 0;
+  }
+  article,
+  form,
+  dl {
+    padding: 17px;
+  }
+  .charts {
+    gap: 0;
+  }
+  .bars span {
+    font-size: 9px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

@@ -11,7 +11,7 @@ export async function alertDetail(id) {
   return {
     alert,
     transaction: { ...transaction, amount: row.amount / 100 },
-    student: await studentById(row.student_id),
+    student: await studentById(row.student_id).select("student_id name -_id"),
     merchant: await merchantById(row.merchant_id),
   };
 }

@@ -92,3 +92,22 @@ nav a:hover {
   background: #244256;
   color: #98f8d7;
 }
+header {
+  position: relative;
+  padding: 16px 5%;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+}
+header b {
+  margin-right: auto;
+}
+.avatar {
+  background: var(--wash);
+  color: var(--brand);
+  border-radius: 50%;
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+}

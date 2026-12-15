@@ -10,6 +10,9 @@ All paths below start with /api. JSON responses use the keys shown below. Authen
 | POST /auth/logout | Either | Empty | {"message":"Signed out."} |
 | GET /user/getuser | Either | — | {"user":{"role":"student","name":"Sam",…},"csrfToken":"…"} |
 | GET /student/profile | Student | — | {"student":{"student_id":"S001",…}} |
+| POST /student/pin | Student | password and pin (six-digit string) | {"message":"Payment PIN saved."} |
+| GET /user/analytics | Either | — | {"payments":[],"alerts":[]} aggregated by India calendar date and merchant. Alert groups require an administrator. |
+| GET /user/notifications | Either | EventSource with credentials | Server-sent events with id and text, scoped to the student or administrator role |
 | POST /device/register | Student | device_id, device_name | 201 {"device":{"device_id":"D001",…}} |
 | GET /device/getdevices | Student | — | {"devices":[]} |
 | GET /wallet/getwallet | Student | — | {"wallet":{"balance":5000,"status":"ACTIVE",…}} |
@@ -18,7 +21,7 @@ All paths below start with /api. JSON responses use the keys shown below. Authen
 | GET /merchant/:merchantId | Admin | — | {"merchant":{"name":"Bookshop",…}} |
 | POST /merchant/addmerchant | Admin | name, merchant_type, optional status | 201 {"merchant":{…}} |
 | PATCH /merchant/:merchantId | Admin | Subset of name, merchant_type, status | {"merchant":{…}} |
-| POST /transaction/pay | Student | device_id, merchant_id, amount, reference_id | {"success":true,"transaction":{…},"alerts":[],"wallet":{…},"reason":"Payment successful."} |
+| POST /transaction/pay | Student | device_id, merchant_id, amount, reference_id, pin (six-digit string) | {"success":true,"transaction":{…},"alerts":[],"wallet":{…},"reason":"Payment successful."} |
 | GET /transaction/history | Student | Page filters | {"transactions":[],"total":0,"spending":0} |
 | GET /transaction/:transactionId | Owner or admin | — | {"transaction":{…}} |
 | GET /admin/transactions | Admin | Page filters | {"transactions":[],"total":0,"spending":0} |

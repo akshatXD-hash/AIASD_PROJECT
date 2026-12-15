@@ -1,4 +1,5 @@
 import { useAuth } from "../context/AuthContext";
+import { PinForm } from "../components/PinForm";
 export function Profile() {
   const { user } = useAuth();
   return (
@@ -12,6 +13,7 @@ export function Profile() {
           </div>
         ))}
       </dl>
+      <PinForm />
     </>
   );
 }

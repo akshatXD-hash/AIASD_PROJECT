@@ -13,6 +13,8 @@ const schema = new mongoose.Schema(
     email: email,
     phone: text,
     password: password,
+    paymentPin: { type: String, select: false },
+    pinEnabled: { type: Boolean, default: false },
   },
   { timestamps: true, versionKey: false },
 );

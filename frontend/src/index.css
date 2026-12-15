@@ -217,3 +217,30 @@ strong {
   color: var(--ink);
   margin: 8px 0;
 }
+.wallet,
+.plastic {
+  background:
+    repeating-radial-gradient(
+      circle at 100% 115%,
+      transparent 0 14px,
+      #cfffe321 15px 16px
+    ),
+    linear-gradient(120deg, #0c3542, #008572);
+  border-radius: 22px;
+  color: white;
+  padding: 30px;
+  overflow: hidden;
+}
+.wallet strong {
+  font-size: 42px;
+  color: white;
+}
+.wallet p,
+.wallet small,
+.plastic small {
+  color: #cef8ea;
+}
+.wallet small {
+  float: right;
+  letter-spacing: 3px;
+}

@@ -244,3 +244,16 @@ strong {
   float: right;
   letter-spacing: 3px;
 }
+.badge {
+  display: inline-block;
+  background: var(--wash);
+  color: var(--brand);
+  padding: 5px 11px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+}
+.attention {
+  background: #ffe8d1;
+  color: #8c4214;
+}

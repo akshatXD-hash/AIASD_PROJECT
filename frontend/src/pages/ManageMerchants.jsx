@@ -2,6 +2,7 @@ import { useState } from "react";
 import { merchants, addMerchant, editMerchant } from "../services/api";
 import { useResource, errorText } from "../lib/utils";
 import { Resource } from "../components/LoadingSpinner";
+import { QRCodeSVG } from "qrcode.react";
 export function ManageMerchants() {
   const state = useResource(() => merchants(true)),
     [edit, E] = useState(null),
@@ -63,6 +64,16 @@ export function ManageMerchants() {
             d.merchants.map((m) => (
               <article key={m._id}>
                 <b>{m.name}</b>
+                {m.status === "ACTIVE" && (
+                  <details>
+                    <summary>Show payment QR</summary>
+                    <QRCodeSVG
+                      size={200}
+                      marginSize={4}
+                      value={"eduvault:merchant:" + m._id}
+                    />
+                  </details>
+                )}
                 <p>
                   {m.merchant_type} · {m.status}
                 </p>

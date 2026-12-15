@@ -32,3 +32,24 @@ body {
   background: var(--bg);
   color: var(--ink);
 }
+button,
+a,
+article,
+select,
+input {
+  transition:
+    background 0.2s,
+    color 0.2s,
+    transform 0.2s,
+    box-shadow 0.2s;
+}
+.shell {
+  display: grid;
+  grid-template-columns: 236px minmax(0, 1fr);
+  min-height: 100vh;
+}
+aside {
+  background: #102338;
+  color: #fff;
+  padding: 32px 18px;
+}

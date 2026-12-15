@@ -2,7 +2,12 @@ import { useState, useRef } from "react";
 import { merchants, devices, wallet, pay } from "../services/api";
 import { inr, errorText, useResource } from "../lib/utils";
 import { Resource } from "../components/LoadingSpinner";
+import { Scan } from "../components/Scan";
+import { Receipt } from "../components/Receipt";
+import { Link } from "react-router-dom";
 export function Payment() {
+  const [merchant, select] = useState("");
+  const [receipt, setReceipt] = useState(null);
   const state = useResource(() =>
     Promise.all([merchants(false), devices(), wallet()]),
   );
@@ -13,6 +18,7 @@ export function Payment() {
   function prepare(e) {
     e.preventDefault();
     const data = Object.fromEntries(new FormData(e.currentTarget));
+    setReceipt(null);
     setDraft({
       ...data,
       amount: Number(data.amount),
@@ -20,12 +26,16 @@ export function Payment() {
     });
     setMsg("");
   }
-  async function confirm() {
+  async function confirm(e) {
+    e.preventDefault();
+    const pin = new FormData(e.currentTarget).get("pin");
+    e.currentTarget.reset();
     if (lock.current) return;
     lock.current = true;
     setBusy(true);
     try {
-      const r = await pay(draft);
+      const r = await pay({ ...draft, pin });
+      setReceipt(r.transaction);
       setMsg(r.reason + " Reference " + draft.reference_id);
       setDraft(null);
       state.reload();
@@ -43,12 +53,18 @@ export function Payment() {
   return (
     <>
       <h1>Make a payment</h1>
+      <Link to="/profile">Set or change payment PIN</Link>
+      {receipt && (
+        <article>
+          Payment receipt <Receipt row={receipt} />
+        </article>
+      )}
       <Resource state={state}>
         {([m, d, w]) => (
           <>
             <p>Simulated funds available · {inr(w.wallet.balance)}</p>
             {draft ? (
-              <section>
+              <form onSubmit={confirm}>
                 <h2>Confirm {inr(draft.amount)}</h2>
                 <p>
                   {
@@ -56,18 +72,41 @@ export function Payment() {
                       ?.name
                   }
                 </p>
-                <button disabled={busy} onClick={confirm}>
+                <label>
+                  Six-digit payment PIN
+                  <input
+                    type="password"
+                    required
+                    autoComplete="off"
+                    inputMode="numeric"
+                    name="pin"
+                    pattern="[0-9]{6}"
+                    maxLength={6}
+                  />
+                </label>
+                <button disabled={busy}>
                   {busy ? "Submitting…" : "Confirm payment"}
                 </button>{" "}
-                <button disabled={busy} onClick={() => setDraft(null)}>
+                <button
+                  type="button"
+                  disabled={busy}
+                  onClick={() => setDraft(null)}
+                >
                   Cancel
                 </button>
-              </section>
+              </form>
             ) : (
               <form onSubmit={prepare}>
+                <Scan shops={m.merchants} select={select} />
                 <label>
                   Merchant
-                  <select required name="merchant_id">
+                  <select
+                    required
+                    name="merchant_id"
+                    value={merchant}
+                    onChange={(e) => select(e.target.value)}
+                  >
+                    <option value="">Choose a merchant</option>
                     {m.merchants.map((r) => (
                       <option key={r._id} value={r._id}>
                         {r.name}

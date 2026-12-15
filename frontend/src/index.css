@@ -17,3 +17,18 @@
     16px "DM Sans",
     sans-serif;
 }
+:root.dark {
+  --bg: #0b1423;
+  --ink: #eef6ff;
+  --muted: #abc1d4;
+  --line: #304459;
+  --paper: #142338;
+  --brand: #68e4c0;
+  --wash: #183d3b;
+  color-scheme: dark;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+}

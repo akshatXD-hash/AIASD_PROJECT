@@ -154,3 +154,35 @@ summary {
 details {
   padding: 12px 0;
 }
+button,
+.action {
+  display: inline-flex;
+  background: #087563;
+  color: white;
+  border-radius: 11px;
+  padding: 12px 18px;
+  font-weight: 600;
+  justify-content: center;
+}
+button:hover,
+.action:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 16px #07584824;
+}
+button:disabled {
+  opacity: 0.5;
+  transform: none;
+}
+.icon,
+.light {
+  background: var(--wash);
+  color: var(--brand);
+  padding: 9px;
+}
+.icon {
+  background: transparent;
+  color: var(--ink);
+}
+.icon svg {
+  width: 20px;
+}

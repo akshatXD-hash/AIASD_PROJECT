@@ -1,5 +1,6 @@
 import { inr } from "../lib/utils";
 import { StatusBadge } from "./StatusBadge";
+import { Receipt } from "./Receipt";
 export function TransactionTable({ rows }) {
   if (!rows.length) return <p>No transactions found.</p>;
   return (
@@ -15,6 +16,7 @@ export function TransactionTable({ rows }) {
               "Type",
               "Time",
               "Failure reason",
+              "Receipt",
             ].map((s) => (
               <th key={s}>{s}</th>
             ))}
@@ -32,6 +34,9 @@ export function TransactionTable({ rows }) {
               <td>{r.type}</td>
               <td>{new Date(r.timestamp).toLocaleString()}</td>
               <td>{r.failure_reason || "—"}</td>
+              <td>
+                <Receipt row={r} />
+              </td>
             </tr>
           ))}
         </tbody>

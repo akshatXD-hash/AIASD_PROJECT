@@ -387,3 +387,24 @@ footer {
   gap: 16px;
   align-items: center;
 }
+.popover,
+.toast {
+  position: absolute;
+  right: 4%;
+  top: 80%;
+  z-index: 5;
+  max-width: 92vw;
+  max-height: 50vh;
+  overflow: auto;
+  box-shadow: 0 14px 50px #0d20332e;
+}
+.toast {
+  position: fixed;
+  bottom: 22px;
+  top: auto;
+  background: #14344a;
+  color: white;
+  padding: 18px;
+  border-radius: 14px;
+  animation: enter 0.25s;
+}

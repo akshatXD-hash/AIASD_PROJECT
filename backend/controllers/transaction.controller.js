@@ -9,6 +9,8 @@ import {
 } from "../repositories/transaction.repository.js";
 import { paging } from "../utils/pagination.js";
 import { toPaise } from "../utils/money.js";
+import { checkPin } from "../services/paymentPin.js";
+import { notifyPayment } from "../services/notifications.js";
 const id = z.string().trim().min(1).max(120);
 const schema = z
   .object({
@@ -19,7 +21,13 @@ const schema = z
   })
   .strict();
 export async function pay(req, res) {
-  const result = await submitPayment(req.user._id, parse(schema, req.body));
+  const { pin, ...fields } = parse(
+    schema.extend({ pin: z.string().optional() }),
+    req.body,
+  );
+  await checkPin(req.user._id, pin);
+  const result = await submitPayment(req.user._id, fields);
+  notifyPayment(result);
   res.status(result.success ? 200 : 422).json(result);
 }
 function display({ request_digest, balance_after, ...row }) {

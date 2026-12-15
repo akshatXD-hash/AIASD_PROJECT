@@ -474,3 +474,38 @@ footer {
   border-radius: 7px;
   background: linear-gradient(125deg, #f2c275, #fff2bc);
 }
+:focus-visible {
+  outline: 3px solid #e6a33b;
+  outline-offset: 3px;
+}
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+.collapseNav {
+  background: transparent;
+  padding: 6px;
+  margin-left: auto;
+}
+@media (min-width: 941px) {
+  .shell:has(.compact) {
+    grid-template-columns: 88px minmax(0, 1fr);
+  }
+  .compact span,
+  .compact .brand > svg {
+    display: none;
+  }
+  .compact .collapseNav {
+    margin: auto;
+  }
+  .compact nav a {
+    justify-content: center;
+  }
+}
+@media (max-width: 940px) {
+  .collapseNav {
+    display: none;
+  }
+}

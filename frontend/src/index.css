@@ -347,3 +347,43 @@ form label:first-letter,
 dt:first-letter {
   text-transform: uppercase;
 }
+.scroll {
+  padding: 0;
+  overflow: auto;
+}
+table {
+  width: 100%;
+  font-size: 14px;
+}
+td,
+th {
+  text-align: left;
+  padding: 16px;
+  border-bottom: 1px solid var(--line);
+  min-width: 110px;
+}
+td:first-child,
+td:nth-child(2) {
+  min-width: 160px;
+}
+th {
+  background: var(--bg);
+  color: var(--muted);
+}
+tbody tr:hover {
+  background: var(--wash);
+}
+dl > div {
+  display: grid;
+  grid-template-columns: 35% 1fr;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+dd {
+  overflow-wrap: anywhere;
+}
+footer {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}

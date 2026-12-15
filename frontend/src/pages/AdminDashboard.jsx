@@ -2,6 +2,7 @@ import { dashboard } from "../services/api";
 import { useResource, inr } from "../lib/utils";
 import { Resource } from "../components/LoadingSpinner";
 import { FraudAlertCard } from "../components/FraudAlertCard";
+import { Analytics } from "../components/Analytics";
 export function AdminDashboard() {
   const state = useResource(dashboard);
   return (
@@ -26,6 +27,7 @@ export function AdminDashboard() {
                 </article>
               ))}
             </div>
+            <Analytics admin />
             <h2>Recently flagged payments</h2>
             {d.recent.length ? (
               d.recent.map((a) => <FraudAlertCard key={a._id} alert={a} />)

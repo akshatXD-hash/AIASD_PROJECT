@@ -111,3 +111,46 @@ header b {
   place-items: center;
   font-weight: 700;
 }
+main {
+  max-width: 1280px;
+  padding: 36px 5%;
+  margin: auto;
+  animation: enter 0.3s ease-out;
+}
+h1,
+h2,
+strong {
+  font-weight: 700;
+  letter-spacing: -0.04em;
+}
+h1 {
+  font-size: clamp(29px, 3vw, 42px);
+  line-height: 1.14;
+  margin-bottom: 26px;
+}
+h2 {
+  font-size: 20px;
+  margin: 18px 0 12px;
+}
+p,
+small,
+dt {
+  color: var(--muted);
+}
+small {
+  display: block;
+  font-size: 13px;
+}
+p {
+  margin: 10px 0;
+  line-height: 1.6;
+}
+a,
+summary {
+  color: var(--brand);
+  font-weight: 600;
+  cursor: pointer;
+}
+details {
+  padding: 12px 0;
+}

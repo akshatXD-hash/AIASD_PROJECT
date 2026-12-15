@@ -5,6 +5,7 @@ import { inr, useResource } from "../lib/utils";
 import { Resource } from "../components/LoadingSpinner";
 import { WalletCard } from "../components/WalletCard";
 import { TransactionTable } from "../components/TransactionTable";
+import { Analytics } from "../components/Analytics";
 export function Dashboard() {
   const { user } = useAuth();
   const state = useResource(() =>
@@ -28,6 +29,7 @@ export function Dashboard() {
             <Link className="action" to="/payment">
               Make a payment
             </Link>
+            <Analytics />
             <h2>Recent transactions</h2>
             <TransactionTable rows={h.transactions} />
             <Link to="/transactions">View all transactions</Link>

@@ -3,6 +3,12 @@ const api = axios.create({
   baseURL: import.meta.env.VITE_API_URL || "http://localhost:5000/api",
   withCredentials: true,
 });
+export const analytics = () => api.get("/user/analytics");
+export const savePin = (fields) => api.post("/student/pin", fields);
+export const stream = () =>
+  new EventSource(api.defaults.baseURL + "/user/notifications", {
+    withCredentials: true,
+  });
 let csrfToken;
 api.interceptors.request.use((config) => {
   if (csrfToken && config.method !== "get")
